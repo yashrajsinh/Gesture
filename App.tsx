@@ -9,13 +9,16 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { StyleSheet } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import HomeScreen from './src/screen/HomeScreen';
+import SwipeScreen from './src/screen/SwipeScreen';
+import Toast from 'react-native-toast-message';
 
 function App() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <SafeAreaView style={styles.container}>
-          <HomeScreen />
+          <SwipeScreen />
+          <Toast />
         </SafeAreaView>
       </SafeAreaProvider>
     </GestureHandlerRootView>

@@ -9,6 +9,7 @@ import Animated, {
 const HomeScreen = () => {
   const x = useSharedValue(0);
   const y = useSharedValue(0);
+  const bg = useSharedValue('tomato');
 
   const offsetX = useSharedValue(0);
   const offsetY = useSharedValue(0);
@@ -21,11 +22,9 @@ const HomeScreen = () => {
     .onUpdate(e => {
       x.value = offsetX.value + e.translationX;
       y.value = offsetY.value + e.translationY;
+      bg.value = 'royalblue';
     })
-    .onEnd(() => {
-      x.value = withSpring(0);
-      y.value = withSpring(0);
-    });
+    .onEnd(() => {});
 
   const style = useAnimatedStyle(() => {
     return {
@@ -40,8 +39,9 @@ const HomeScreen = () => {
           {
             width: 80,
             height: 80,
-            backgroundColor: 'tomato',
+            backgroundColor: bg,
           },
+
           style,
         ]}
       />
